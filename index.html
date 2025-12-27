@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CINTA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #004225;
+      --accent-color: #00b050;
+      --bg-color: #ffffff;
+      --text-color: #333333;
+      --muted-color: #f0fdf4;
+      --hover-color: #007b3a;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      scroll-behavior: smooth;
+    }
+
+    .navbar {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+  position: relative;
+  gap: 10px;
+}
+
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      height: 60px;
+    }
+
+    .PT-name h1 {
+      font-size: 22px;
+      margin: 0;
+      color: white;
+    }
+
+    .navbar-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      text-align: right;
+    }
+
+    .navbar-info p {
+      margin: 0;
+      font-size: 13px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .navbar-info p::before {
+      content: '📍';
+      font-size: 14px;
+    }
+
+    .navbar-info p:nth-child(2)::before {
+      content: '📞';
+    }
+
+    .navbar-info p:nth-child(3)::before {
+      content: '✉️';
+    }
+
+    .nav-menu {
+      margin-top: 10px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+      background-color: var(--primary-color);
+      border: 1px solid white;
+      color: white;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-menu a:hover {
+      background-color: var(--hover-color);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+    }
+
+    .hero-overlay h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .hero-overlay p {
+      font-size: 18px;
+    }
+
+    .product-section {
+      padding: 40px 20px;
+      background-color: var(--muted-color);
+    }
+
+    .product-section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--primary-color);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 15px;
+    }
+
+    .card-body h4 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--primary-color);
+    }
+
+    .card-body p {
+      font-size: 14px;
+      margin: 5px 0 0;
+      color: #666;
+    }
+
+    .postingan-section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 40px auto;
+    }
+
+    .postingan-section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 28px;
+    }
+
+    .postingan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .postingan-item {
+      background-color: white;
+      border-radius: 12px;
+      padding: 25px 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .postingan-item:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .postingan-item h3 {
+      margin: 0 0 10px 0;
+      font-size: 22px;
+      color: var(--primary-color);
+    }
+
+    .postingan-item p {
+      margin: 0 0 15px 0;
+      font-size: 16px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .postingan-item time {
+      font-size: 14px;
+      color: #999;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .navbar-info {
+        align-items: center;
+        text-align: center;
+      }
+
+      .nav-menu {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .hero-overlay h2 {
+        font-size: 28px;
+      }
+    }
+    .PT-name {
+  text-align: center;
+  flex: 1;
+}
+
+.PT-name h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+  letter-spacing: 2px;
+}
+
+.PT-name .slogan {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #d4fdd8;
+  letter-spacing: 1px;
+}
+
+/* Tambahan class untuk menggeser sedikit ke kanan */
+.shifted-center {
+  transform: translateX(30px);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="logo-area">
+  <img src="sehat.jpg" alt="Logo" class="logo" />
+</div>
+<div class="PT-name shifted-center">
+  <h1>CINTA</h1>
+  <p class="slogan">CEGAH IMPULSIF NIKOTIN dan TIDAK ALKOHOL</p>
+</div>
+
+
+      <div class="navbar-info">
+        <p>Indonesia Sehat 2030</p>
+        <p>0800-123-456</p>
+        <p>info@kesehatan.id</p>
+      </div>
+    </div>
+    <div class="nav-menu">
+      <a href="#">Beranda</a>
+      <a href="#edukasi">Bahaya</a>
+      <a href="#artikel">Artikel</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="rokok.jpg" alt="Kampanye" class="hero-img" />
+    <div class="hero-overlay">
+      <h2>Hidup Sehat Tanpa Rokok dan Alkohol</h2>
+      <p>Sayangi dirimu, mulai gaya hidup sehat!</p>
+    </div>
+  </section>
+
+  <!-- BAHAYA SECTION -->
+  <!-- BAHAYA SECTION -->
+<section id="edukasi" class="product-section">
+  <h2>Bahaya Kesehatan</h2>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="bahaya.jpg" alt="Bahaya Merokok">
+      <div class="card-body">
+        <h4>Bahaya Merokok</h4>
+        <p>Rokok mengandung lebih dari 7000 bahan kimia, di mana setidaknya 70 di antaranya diketahui menyebabkan kanker. Merokok meningkatkan risiko penyakit jantung, paru-paru, stroke, dan kematian dini. Paparan asap rokok juga membahayakan orang di sekitar Anda, termasuk anak-anak.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="alkohol.jpg" alt="Bahaya Alkohol">
+      <div class="card-body">
+        <h4>Bahaya Alkohol</h4>
+        <p>Konsumsi alkohol berlebihan menyebabkan gangguan fungsi hati seperti sirosis, serta berisiko menimbulkan kecanduan dan gangguan mental. Selain itu, alkohol juga meningkatkan risiko kecelakaan lalu lintas dan kekerasan dalam rumah tangga.</p>
+      </div>
+    </div>
+    <div class="product-card">
+  <img src="kesehatan.jpg" alt="Berita Kesehatan">
+  <div class="card-body">
+    <h4>Berita Kesehatan</h4>
+    <p>Kementerian Kesehatan meluncurkan kampanye nasional bertajuk “Indonesia Sehat 2030” dengan fokus pada pencegahan penyakit menular, peningkatan layanan primer, dan penyuluhan gizi seimbang di seluruh wilayah Indonesia.</p>
+  </div>
+</div>
+
+    <div class="product-card">
+  <img src="gaya.jpg" alt="Gaya Hidup Sehat">
+  <div class="card-body">
+    <h4>Gaya Hidup Sehat</h4>
+    <p>Gaya hidup sehat dimulai dari kebiasaan kecil seperti olahraga teratur, mengonsumsi makanan bergizi, tidur cukup, dan mengelola stres. Pola hidup ini membantu meningkatkan imunitas dan kualitas hidup secara menyeluruh.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<!-- ARTIKEL SECTION -->
+<section id="artikel" class="postingan-section">
+  <h2>Informasi Kesehatan</h2>
+  <div class="postingan-list">
+    <article class="postingan-item">
+      <h3>Berita Kesehatan</h3>
+      <p>Pemerintah meluncurkan program vaksinasi gratis yang mencakup vaksin COVID-19, influenza, dan vaksin anak. Program ini ditujukan untuk meningkatkan imunitas nasional dan mengurangi beban rumah sakit akibat penyakit menular.</p>
+      <time datetime="2025-06-12">12 Juni 2025</time>
+    </article>
+    <article class="postingan-item">
+      <h3>Agenda Kesehatan</h3>
+      <p>Seminar nasional tentang gizi seimbang dan pencegahan penyakit degeneratif akan diselenggarakan secara daring. Acara ini akan dihadiri oleh pakar kesehatan, dokter spesialis, dan influencer kesehatan Indonesia.</p>
+      <time datetime="2025-06-08">8 Juni 2025</time>
+    </article>
+    <article class="postingan-item">
+      <h3>Artikel Kesehatan</h3>
+      <p>Hipertensi adalah salah satu silent killer yang perlu diwaspadai. Gejala awal seperti sakit kepala, kelelahan, dan penglihatan kabur sering diabaikan. Artikel ini membahas cara pencegahan melalui pengurangan asupan garam dan olahraga teratur.</p>
+      <time datetime="2025-06-03">3 Juni 2025</time>
+    </article>
+    <article class="postingan-item">
+      <h3>Gaya Hidup Sehat</h3>
+      <p>Memulai hidup sehat tidak harus sulit. Langkah sederhana seperti bangun pagi, minum air putih yang cukup, konsumsi buah dan sayur, serta mengurangi konsumsi gula adalah awal yang baik untuk perubahan besar pada kesehatan Anda.</p>
+      <time datetime="2025-06-01">1 Juni 2025</time>
+    </article>
+    <article class="postingan-item">
+      <h3>Psikologi dan Kesehatan Mental</h3>
+      <p>Kesehatan mental sama pentingnya dengan kesehatan fisik. Stres berkepanjangan bisa memicu depresi dan gangguan kecemasan. Artikel ini menjelaskan pentingnya mindfulness, istirahat yang cukup, serta dukungan sosial dalam menjaga kesehatan mental.</p>
+      <time datetime="2025-06-14">14 Juni 2025</time>
+    </article>
+  </div>
+</section>
+
+
+  <!-- ARTIKEL SECTION -->
+  <section id="artikel" class="postingan-section">
+    <h2>Informasi Kesehatan</h2>
+    <div class="postingan-list">
+      <article class="postingan-item">
+        <h3>Berita Kesehatan</h3>
+        <p>Pemerintah luncurkan program vaksinasi gratis untuk seluruh masyarakat.</p>
+        <time datetime="2025-06-12">12 Juni 2025</time>
+      </article>
+      <article class="postingan-item">
+        <h3>Agenda Kesehatan</h3>
+        <p>Jadwal seminar kesehatan nasional diadakan bulan ini secara daring.</p>
+        <time datetime="2025-06-08">8 Juni 2025</time>
+      </article>
+      <article class="postingan-item">
+        <h3>Artikel Kesehatan</h3>
+        <p>Kenali gejala awal hipertensi dan cara mengatasinya secara alami.</p>
+        <time datetime="2025-06-03">3 Juni 2025</time>
+      </article>
+      <article class="postingan-item">
+        <h3>Gaya Hidup Sehat</h3>
+        <p>Tips mudah memulai hidup sehat dengan pola makan seimbang dan olahraga ringan.</p>
+        <time datetime="2025-06-01">1 Juni 2025</time>
+      </article>
+    </div>
+  </section>
+
+</body>
+</html>
